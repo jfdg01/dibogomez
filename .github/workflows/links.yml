@@ -1,0 +1,39 @@
+name: Enlaces externos
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - id: check
+        run: |
+          set +e
+          npm run --silent links > report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat report.md
+      - if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -s report.md ] || exit 1
+          issue=$(gh issue list --state open --search 'in:title "Enlaces rotos"' --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body-file report.md
+          else
+            gh issue create --title "Enlaces rotos" --body-file report.md
+          fi
+          exit 1
