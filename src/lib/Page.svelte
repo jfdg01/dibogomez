@@ -39,16 +39,9 @@
 </svelte:head>
 
 <main class="relative mx-auto max-w-[640px] px-7">
-  <a
-    class="group absolute top-7 right-7 flex w-[8.5rem] items-center gap-2 rounded-full border border-line p-1 font-mono text-[0.72rem] tracking-[0.18em] text-muted uppercase transition-colors hover:border-accent-soft hover:text-accent {lang ===
-    'en'
-      ? 'flex-row-reverse pl-3'
-      : 'pr-3'}"
-    href={paths[other]}
-    hreflang={other}
-  >
-    <span class="size-6 shrink-0 overflow-hidden rounded-full border border-line [view-transition-name:lang-knob]">
-      {#if lang === "es"}
+  {#snippet flag(l: Lang)}
+    <span class="size-4 shrink-0 overflow-hidden rounded-full border border-line">
+      {#if l === "es"}
         <svg class="size-full" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <rect width="3" height="2" fill="#aa151b" />
           <rect y="0.5" width="3" height="1" fill="#f1bf00" />
@@ -64,9 +57,34 @@
         </svg>
       {/if}
     </span>
-    <span class="flex-1 text-center">{meta.langName[lang]}</span>
-    <span class="sr-only" lang={other}>{meta.switchTo[lang]}</span>
-  </a>
+    {meta.langName[l]}
+  {/snippet}
+
+  <nav
+    class="absolute top-7 right-7 grid grid-cols-2 rounded-full border border-line p-1 font-mono text-[0.72rem] tracking-[0.12em] uppercase"
+    aria-label={meta.langPicker[lang]}
+  >
+    <span
+      class="absolute inset-y-1 w-[calc(50%-0.25rem)] rounded-full bg-line [view-transition-name:lang-pill] {lang ===
+      'es'
+        ? 'left-1'
+        : 'right-1'}"
+    ></span>
+    {#each ["es", "en"] as const as l (l)}
+      {#if l === lang}
+        <span class="relative flex items-center justify-center gap-1.5 px-3 py-1 text-fg" lang={l} aria-current="page"
+          >{@render flag(l)}</span
+        >
+      {:else}
+        <a
+          class="relative flex items-center justify-center gap-1.5 px-3 py-1 text-muted transition-colors hover:text-accent"
+          href={paths[l]}
+          hreflang={l}
+          lang={l}>{@render flag(l)}</a
+        >
+      {/if}
+    {/each}
+  </nav>
 
   <header class="pt-24 pb-2">
     <h1

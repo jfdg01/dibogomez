@@ -15,7 +15,7 @@ export const meta = {
     es: "Ingeniero de software. Investigación en edge AI. Máster en Ingeniería Informática + Máster en Ciberseguridad, Universidad de Jaén.",
   },
   langName: { en: "English", es: "Español" },
-  switchTo: { en: "Cambiar a español", es: "Switch to English" },
+  langPicker: { en: "Language", es: "Idioma" },
 } satisfies Record<string, Text>;
 
 export const header = {
