@@ -40,11 +40,33 @@
 
 <main class="relative mx-auto max-w-[640px] px-7">
   <a
-    class="absolute top-7 right-7 font-mono text-[0.72rem] tracking-[0.18em] text-muted uppercase transition-colors hover:text-accent"
+    class="group absolute top-7 right-7 flex w-[8.5rem] items-center gap-2 rounded-full border border-line p-1 font-mono text-[0.72rem] tracking-[0.18em] text-muted uppercase transition-colors hover:border-accent-soft hover:text-accent {lang ===
+    'en'
+      ? 'flex-row-reverse pl-3'
+      : 'pr-3'}"
     href={paths[other]}
     hreflang={other}
-    lang={other}>{meta.switchLabel[lang]}</a
   >
+    <span class="size-6 shrink-0 overflow-hidden rounded-full border border-line [view-transition-name:lang-knob]">
+      {#if lang === "es"}
+        <svg class="size-full" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="3" height="2" fill="#aa151b" />
+          <rect y="0.5" width="3" height="1" fill="#f1bf00" />
+        </svg>
+      {:else}
+        <svg class="size-full" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <clipPath id="uk-diagonals"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+          <rect width="60" height="30" fill="#012169" />
+          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+          <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-diagonals)" stroke="#c8102e" stroke-width="4" />
+          <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+          <path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6" />
+        </svg>
+      {/if}
+    </span>
+    <span class="flex-1 text-center">{meta.langName[lang]}</span>
+    <span class="sr-only" lang={other}>{meta.switchTo[lang]}</span>
+  </a>
 
   <header class="pt-24 pb-2">
     <h1

@@ -50,6 +50,12 @@
   --font-mono: "Space Mono", ui-monospace, monospace;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
