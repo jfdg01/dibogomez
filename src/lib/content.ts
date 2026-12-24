@@ -107,7 +107,7 @@ export const figures: { value: Text; label: Text }[] = [
 ];
 
 export const exams = {
-  title: { en: "Study to remember it a year from now", es: "Estudia para acordarte dentro de un año" },
+  title: { en: "Solanum: study to remember it a year from now", es: "Solanum: estudia para acordarte dentro de un año" },
   status: { en: "In use", es: "En uso" },
   body: {
     en: "AI turns the course slides into questions. You answer and get feedback on the spot: why each option is right or wrong, next to its slide. A memory model predicts your odds of getting each question right, and the app picks the ones you need to review today by itself. One Rust core runs on the server and, as WebAssembly, in the browser.",
@@ -213,8 +213,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
     name: "Fitbit Air Alerts",
     repo: "https://github.com/jfdg01/fitbit-air-heart-rate-alerts",
     desc: {
-      en: "Warns you when your heart rate leaves the zone, with no Internet permission — a fork of Heart Alert",
-      es: "Te avisa cuando el pulso se sale de la zona, sin permiso de Internet; es un fork de Heart Alert",
+      en: "Talks straight to the Fitbit Air, a closed band, through my own Bluetooth client, and warns you when your heart rate leaves the zone — a fork of Heart Alert",
+      es: "Conecto directo con la Fitbit Air, una pulsera cerrada, con mi propio cliente Bluetooth: te avisa si el pulso se sale de la zona. Fork de Heart Alert",
     },
     tags: ["Kotlin", "Jetpack Compose", "Android"],
     images: [
