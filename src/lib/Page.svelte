@@ -3,8 +3,8 @@
     email,
     exams,
     examsHref,
-    examsPhone,
-    examsSlide,
+    examsImages,
+    examsTags,
     figures,
     footer,
     githubHref,
@@ -15,21 +15,22 @@
     paths,
     site,
     thesis,
-    thesisFrame,
     thesisHref,
+    thesisImages,
+    thesisTags,
     work,
     workKicker,
-    type Image,
     type Lang,
+    type Tag,
   } from "./content.ts";
+  import Gallery from "./Gallery.svelte";
+  import { icons } from "./icons.ts";
 
   let { lang }: { lang: Lang } = $props();
   const other: Lang = $derived(lang === "en" ? "es" : "en");
   const url = $derived(site + paths[lang]);
 
-  const row =
-    "flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 min-[541px]:flex-nowrap px-1 py-[22px] transition-[padding-left,color] duration-200 ease-[ease]";
-  const wide = "relative left-1/2 mt-[38px] w-[min(1000px,100vw-56px)] max-w-none -translate-x-1/2";
+  const wide = "relative left-1/2 my-[38px] w-[min(1000px,100vw-56px)] max-w-none -translate-x-1/2";
 </script>
 
 <svelte:head>
@@ -46,15 +47,25 @@
 </svelte:head>
 
 <main class="relative mx-auto max-w-[640px] px-7">
-  {#snippet shot(image: Image, size: string)}
-    <img
-      class="h-auto rounded-lg border border-line {size}"
-      src={image.src}
-      alt={image.alt[lang]}
-      width={image.width}
-      height={image.height}
-      loading="lazy"
-    />
+  {#snippet icon(name: Tag, size: string)}
+    <svg class="shrink-0 {size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icons[name]} /></svg>
+  {/snippet}
+
+  {#snippet repoLink(name: string, href: string)}
+    <a
+      class="inline-flex items-center gap-1 font-sans text-base text-muted transition-colors hover:text-accent"
+      {href}
+      aria-label="{name} {meta.onGithub[lang]}"
+      title="{name} {meta.onGithub[lang]}">{@render icon("GitHub", "size-5")}<span aria-hidden="true">↗</span></a
+    >
+  {/snippet}
+
+  {#snippet tagList(tags: Tag[])}
+    <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[0.72rem] tracking-[0.04em] text-muted">
+      {#each tags as tag (tag)}
+        <li class="flex items-center gap-1.5">{@render icon(tag, "size-3.5")}{tag}</li>
+      {/each}
+    </ul>
   {/snippet}
 
   {#snippet flag(l: Lang)}
@@ -126,19 +137,21 @@
     <p class="mt-5 max-w-[34em] font-mono text-[0.72rem] tracking-[0.18em] text-body uppercase">
       {thesis.kicker[lang]}
     </p>
-    <h2
-      class="mb-2.5 font-sans text-[clamp(1.7rem,5vw,2.4rem)] leading-[1.08] font-medium tracking-[-0.02em]"
-    >
-      {thesis.title[lang]}
-    </h2>
+    <div class="mb-2.5 flex items-start justify-between gap-5">
+      <h2 class="text-balance font-sans text-[clamp(1.7rem,5vw,2.4rem)] leading-[1.08] font-medium tracking-[-0.02em]">
+        {thesis.title[lang]}
+      </h2>
+      <span class="mt-1.5">{@render repoLink(thesis.title[lang], thesisHref)}</span>
+    </div>
     <span class="font-mono text-[0.78rem] tracking-[0.06em] text-accent uppercase"
       >{thesis.status[lang]}</span
     >
     <p class="mt-5 max-w-[34em] text-body">
       {thesis.bodyBefore[lang]}<em>{thesis.bodyQuote[lang]}</em>{thesis.bodyAfter[lang]}
     </p>
-    {@render shot(thesisFrame, wide)}
-    <p class="mt-4 font-mono text-[0.72rem] tracking-[0.04em] text-muted">{thesis.caption[lang]}</p>
+    {@render tagList(thesisTags)}
+    <Gallery id="thesis" images={thesisImages} {lang} class={wide} />
+    <p class="font-mono text-[0.72rem] tracking-[0.04em] text-muted">{thesis.caption[lang]}</p>
     <div class="mt-[38px] flex flex-wrap gap-10">
       {#each figures as figure (figure.value.en)}
         <div>
@@ -153,33 +166,22 @@
         </div>
       {/each}
     </div>
-    <a
-      class="mt-[30px] inline-block border-b border-accent-soft pb-0.5 font-mono text-[0.82rem] tracking-[0.04em] text-accent"
-      href={thesisHref}>{thesis.more[lang]}</a
-    >
   </section>
 
   <hr class="my-[60px] border-0 border-t border-line" />
 
   <section>
-    <h2
-      class="mb-2.5 font-sans text-[clamp(1.7rem,5vw,2.4rem)] leading-[1.08] font-medium tracking-[-0.02em]"
-    >
-      {exams.title[lang]}
-    </h2>
+    <div class="mb-2.5 flex items-start justify-between gap-5">
+      <h2 class="text-balance font-sans text-[clamp(1.7rem,5vw,2.4rem)] leading-[1.08] font-medium tracking-[-0.02em]">
+        {exams.title[lang]}
+      </h2>
+      <span class="mt-1.5">{@render repoLink(exams.title[lang], examsHref)}</span>
+    </div>
     <span class="font-mono text-[0.78rem] tracking-[0.06em] text-accent uppercase">{exams.status[lang]}</span>
     <p class="mt-5 max-w-[34em] text-body">{exams.body[lang]}</p>
-    {@render shot(examsSlide, wide)}
-    <div class="mt-5 grid grid-cols-2 gap-5">
-      {#each examsPhone as image (image.src)}
-        {@render shot(image, "w-full")}
-      {/each}
-    </div>
-    <p class="mt-4 font-mono text-[0.72rem] tracking-[0.04em] text-muted">{exams.caption[lang]}</p>
-    <a
-      class="mt-[30px] inline-block border-b border-accent-soft pb-0.5 font-mono text-[0.82rem] tracking-[0.04em] text-accent"
-      href={examsHref}>{exams.more[lang]}</a
-    >
+    {@render tagList(examsTags)}
+    <Gallery id="exams" images={examsImages} {lang} class={wide} />
+    <p class="font-mono text-[0.72rem] tracking-[0.04em] text-muted">{exams.caption[lang]}</p>
   </section>
 
   <hr class="my-[60px] border-0 border-t border-line" />
@@ -189,22 +191,26 @@
       {workKicker[lang]}
     </p>
     <ul>
-      {#each work as item (item.name)}
-        <li class="border-t border-line last:border-b">
-          {#snippet cells()}
-            <span class="font-sans text-[1.2rem] font-medium tracking-[-0.01em]">{item.name}</span
-            ><span class="flex-1 text-[0.95rem] text-muted max-[540px]:order-last max-[540px]:basis-full">{item.desc[lang]}</span
-            ><span
-              class="font-mono text-[0.72rem] tracking-[0.05em] whitespace-nowrap text-muted uppercase"
-              >{item.meta}</span
-            >
-          {/snippet}
-          {#if item.href}
-            <a class="{row} hover:pl-3.5 hover:text-accent" href={item.href}>{@render cells()}</a>
-          {:else}
-            <div class={row}>{@render cells()}</div>
-          {/if}
-          {@render shot(item.image, item.image.width > item.image.height ? "mb-7 w-full" : "mx-auto mb-7 w-[280px]")}
+      {#each work as item, i (item.name)}
+        {@const href = item.site ?? item.repo}
+        {@const name = "font-sans text-[1.45rem] leading-tight font-medium tracking-[-0.015em]"}
+        <li class="border-t border-line pt-8 pb-12 last:border-b">
+          <div class="flex items-center justify-between gap-5">
+            {#if href}
+              <a class="{name} transition-colors hover:text-accent" {href}>{item.name}</a>
+            {:else}
+              <span class={name}>{item.name}</span>
+            {/if}
+            {#if item.repo}{@render repoLink(item.name, item.repo)}{/if}
+          </div>
+          <p class="mt-1.5 text-[1.08rem] leading-snug text-body">{item.desc[lang]}</p>
+          {@render tagList(item.tags)}
+          <Gallery
+            id="work-{i}"
+            images={item.images}
+            {lang}
+            class="mt-6 {item.images[0].width > item.images[0].height ? 'w-full' : 'mx-auto w-[280px]'}"
+          />
         </li>
       {/each}
     </ul>

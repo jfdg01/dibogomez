@@ -42,3 +42,36 @@ for (const page of pages) {
     await expect(p).toHaveURL(page.other);
   });
 }
+
+test("la galería cambia de foto y se abre en grande", async ({ page: p }) => {
+  await p.goto("/");
+  const gallery = p.locator("#work-0-view").locator("..");
+  const small = gallery.locator("> button img");
+  const large = p.locator("#work-0-view img");
+  await expect(small.nth(0)).toBeVisible();
+
+  await gallery.locator(".thumb").nth(1).click();
+  await expect(small.nth(1)).toBeVisible();
+  await expect(small.nth(0)).toBeHidden();
+
+  await small.nth(1).click();
+  await expect(large.nth(1)).toBeVisible();
+  const scroll = await p.evaluate(() => scrollY);
+  await p.locator("#work-0-view label[title='Next picture']:visible").click();
+  await expect(large.nth(2)).toBeVisible();
+  await p.locator("#work-0-view label[title='Next picture']:visible").click();
+  await expect(large.nth(0)).toBeVisible();
+  await p.keyboard.press("ArrowLeft");
+  await expect(large.nth(2)).toBeVisible();
+  expect(await p.evaluate(() => scrollY)).toBe(scroll);
+
+  await p.keyboard.press("Escape");
+  await expect(p.locator("#work-0-view")).toBeHidden();
+});
+
+test("cada foto carga", async ({ page: p, request }) => {
+  await p.goto("/");
+  const srcs = await p.locator("main img[src^='/projects/']").evaluateAll((all) => [...new Set(all.map((i) => i.getAttribute("src")!))]);
+  expect(srcs.length).toBeGreaterThan(0);
+  for (const src of srcs) expect((await request.get(src)).status(), src).toBe(200);
+});

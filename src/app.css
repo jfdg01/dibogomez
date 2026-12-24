@@ -72,3 +72,33 @@
     background: var(--color-selection);
   }
 }
+
+@layer components {
+  .slide {
+    display: none;
+  }
+
+  .slide:only-child,
+  .gallery:has(.thumb:nth-child(1) :checked) .slide:nth-child(1),
+  .gallery:has(.thumb:nth-child(2) :checked) .slide:nth-child(2),
+  .gallery:has(.thumb:nth-child(3) :checked) .slide:nth-child(3) {
+    display: block;
+  }
+
+  .view {
+    margin: auto;
+    overflow: hidden;
+    border-radius: 0.5rem;
+
+    img {
+      width: auto;
+      max-width: 94vw;
+      height: auto;
+      max-height: 92vh;
+    }
+
+    &::backdrop {
+      background: rgb(28 26 23 / 0.85);
+    }
+  }
+}
