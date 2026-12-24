@@ -178,7 +178,7 @@ footer :focus-visible { outline-color: #8cff5a; }
 @media (prefers-reduced-motion: reduce) { .mueve { display: none !important; } .quieto { display: block !important; } }
 
 .destino { position: relative; width: fit-content; scroll-margin-top: calc(50svh - 5rem - .6em); }
-#contacto { margin-bottom: 1.6rem; }
+footer h2 { margin-bottom: 2.4rem; }
 
 .escena .marco { --w: min(900px, 80vw, (100svh - 250px) * 1.6); --forma: 16 / 10; position: relative; width: 100vw; height: calc(var(--w) / (var(--forma)) + var(--aire, 80px)); margin-inline: calc(50% - 50vw); border-radius: 0; overflow: clip; contain: layout paint; }
 .escena .marco > .slide { display: block; position: absolute; inset: 0; width: var(--w); height: fit-content; margin: auto; border-radius: 10px; overflow: hidden; box-shadow: 0 14px 40px rgb(0 0 0 / .28); }

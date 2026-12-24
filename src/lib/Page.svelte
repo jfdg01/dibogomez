@@ -188,8 +188,8 @@
 
 <footer>
   <div class="wide">
-    <h2 id="contacto" class="destino">{ui.contact[lang]}</h2>
-    <a class="correo" href="mailto:{email}">{email}</a>
+    <h2>{ui.contact[lang]}</h2>
+    <a id="contacto" class="correo destino" href="mailto:{email}">{email}</a>
     <p class="enlaces">
       <a href={linkedinHref}>LinkedIn</a>
       <a href={githubHref}>GitHub</a>

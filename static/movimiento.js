@@ -238,7 +238,7 @@ document.addEventListener('click', (e) => {
   if (quieto) { llega(); return; }
   e.preventDefault();
   history.pushState(null, '', enlace.hash);
-  el.tabIndex = -1;
+  if (el.tabIndex < 0) el.tabIndex = -1;
   el.focus({ preventScroll: true });
   desliza(el, llega);
 });

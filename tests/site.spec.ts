@@ -62,6 +62,7 @@ for (const page of pages) {
       });
       await p.locator(".contacto").click();
       await expect(p.locator("#contacto")).toBeInViewport({ timeout: 15_000 });
+      await expect(p.locator("a.correo:not([tabindex]) > .caja")).toBeVisible();
       await p.waitForTimeout(500);
       expect(await p.evaluate(() => (window as unknown as { heights: Set<number> }).heights.size)).toBe(1);
     });
