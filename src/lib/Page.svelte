@@ -119,7 +119,7 @@
     <h1
       class="font-sans text-[clamp(2.7rem,8.5vw,4.2rem)] leading-[0.98] font-bold tracking-[-0.035em]"
     >
-      Javier Francisco<br />Dibo Gómez
+      Javier<br />Dibo Gómez
     </h1>
     <p class="mt-[22px] font-serif text-[clamp(1.2rem,3.6vw,1.55rem)] text-muted italic">
       {header.tagline[lang]}

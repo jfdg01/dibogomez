@@ -15,7 +15,7 @@ for (const page of pages) {
     expect(await p.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").length)).toBeGreaterThan(0);
     expect(response?.status()).toBe(200);
     await expect(p.locator("html")).toHaveAttribute("lang", page.lang);
-    await expect(p.locator("h1")).toHaveText("Javier FranciscoDibo Gómez");
+    await expect(p.locator("h1")).toHaveText("JavierDibo Gómez");
     await expect(p.getByText(page.tagline).first()).toBeVisible();
     await expect(p.locator('meta[property="og:locale"]')).toHaveAttribute("content", page.locale);
     await expect(p.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://dibogomez.com${page.path}`);
