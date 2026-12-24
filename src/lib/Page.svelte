@@ -197,4 +197,5 @@
     </p>
     <p>{intro.place[lang]}</p>
   </div>
+  <p class="firma">{name}</p>
 </footer>
