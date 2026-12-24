@@ -107,11 +107,11 @@ export const figures: { value: Text; label: Text }[] = [
 ];
 
 export const exams = {
-  title: { en: "Exams that show you the slide", es: "Exámenes que te enseñan la diapositiva" },
+  title: { en: "Study to remember it a year from now", es: "Estudia para acordarte dentro de un año" },
   status: { en: "In use", es: "En uso" },
   body: {
-    en: "Get a question wrong and you see why, next to the slide it came from. The ones you miss come back until you know them, and the start page gives your odds of passing today. I built it for my own exams: one Rust core that runs on the server and, as WebAssembly, in the browser.",
-    es: "Fallas una pregunta y ves por qué, junto a la diapositiva de la que sale. Las que fallas vuelven hasta que las sabes, y la portada da tu probabilidad de aprobar hoy. La hice para mis propios exámenes: un solo núcleo en Rust, que corre en el servidor y, como WebAssembly, en el navegador.",
+    en: "AI turns the course slides into questions. You answer and get feedback on the spot: why each option is right or wrong, next to its slide. A memory model predicts your odds of getting each question right, and the app picks the ones you need to review today by itself. One Rust core runs on the server and, as WebAssembly, in the browser.",
+    es: "La IA convierte las diapositivas de clase en preguntas. Respondes y tienes el feedback al momento: por qué cada opción es buena o mala, junto a su diapositiva. Un modelo de memoria predice la probabilidad de que aciertes cada pregunta, y la app elige sola las que te toca repasar hoy. Un solo núcleo en Rust corre en el servidor y, como WebAssembly, en el navegador.",
   },
   caption: {
     en: "A made-up subject. The app is in Spanish.",
@@ -135,8 +135,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
   {
     name: "Atelier",
     desc: {
-      en: "From prompt to layered artwork, on my own GPU",
-      es: "Del prompt a la ilustración por capas, en mi propia GPU",
+      en: "From prompt to layered artwork: a diffusion model fine-tuned on Danbooru tags, running locally on my RTX 3090",
+      es: "Del prompt a la ilustración por capas: un modelo de difusión con fine-tuning sobre tags de Danbooru, en local en mi RTX 3090",
     },
     tags: ["FastAPI", "Svelte", "SQLite"],
     images: [
@@ -148,8 +148,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
   {
     name: "Claude Code setup",
     desc: {
-      en: "One Rust binary, and my coding agent follows the same rules on every machine",
-      es: "Un binario en Rust, y mi agente de programación sigue las mismas reglas en cada máquina",
+      en: "Linter-style hooks in Rust hold my coding agent to the rules in code, not in prose. Its memories live apart, in a private repo that syncs between my machines",
+      es: "Hooks estilo linter, en Rust: las reglas de mi agente de programación son código, no texto. Sus memorias van aparte, en un repo privado que se sincroniza entre mis máquinas",
     },
     tags: ["Rust", "Claude Code", "Git"],
     images: [
@@ -160,8 +160,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
     name: "Rebusca",
     repo: "https://github.com/jfdg01/rebusca",
     desc: {
-      en: "Hunts Wallapop bargains 24/7, from my own Linux server",
-      es: "Caza chollos de Wallapop 24/7, desde mi propio servidor Linux",
+      en: "An automated Wallapop scraper wired to an AI, which sifts every batch of listings and keeps the best bargains",
+      es: "Un scraper automatizado de Wallapop conectado a la IA, que criba cada tanda de anuncios y se queda con los mejores chollos",
     },
     tags: ["Python", "Linux", "Cloudflare"],
     images: [
@@ -172,8 +172,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
   {
     name: "turnon",
     desc: {
-      en: "My PC's power button, on my phone",
-      es: "El botón de encendido de mi PC, en el móvil",
+      en: "My PC's power button, on my phone: my home server wakes it with Wake-on-LAN. All on my own machines, over a private Tailscale network with Pi-hole as its DNS",
+      es: "El botón de encendido de mi PC, en el móvil: mi servidor de casa lo despierta por Wake-on-LAN. Todo en mis máquinas, por una red privada de Tailscale con Pi-hole como DNS",
     },
     tags: ["Rust", "Svelte", "Tailscale"],
     images: [
@@ -187,8 +187,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
     site: "https://cardenaspacheco.com",
     repo: "https://github.com/jfdg01/art-porfolio-cardenas-pachecho",
     desc: {
-      en: "Puts an artist's work in front of buyers, in English and Spanish",
-      es: "Pone la obra de una artista delante de sus compradores, en español e inglés",
+      en: "Freelance commission: a portfolio that puts an artist's work in front of buyers, in English and Spanish",
+      es: "Encargo como freelance: un portfolio que pone la obra de una artista delante de sus compradores, en español e inglés",
     },
     tags: ["SvelteKit", "Tailwind CSS", "Vercel"],
     images: [
@@ -200,8 +200,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
   {
     name: "Voodoo",
     desc: {
-      en: "A new till for a real shop, built on Odoo — in development",
-      es: "La nueva caja de una tienda real, sobre Odoo; en desarrollo",
+      en: "Freelance commission for a real shop: stock and sales in one point of sale, built on Odoo — in development",
+      es: "Encargo como freelance para una tienda real: el stock y las ventas en un solo TPV, sobre Odoo; en desarrollo",
     },
     tags: ["Odoo", "Python", "PostgreSQL"],
     images: [
@@ -227,13 +227,13 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
     name: "Savage Wind",
     repo: "https://github.com/jfdg01/SavageWindRecomp",
     desc: {
-      en: "Fast travel in Breath of the Wild on PC, cut from 4.5 s to 2.6 s — a fork",
-      es: "El viaje rápido de Breath of the Wild en PC, de 4,5 a 2,6 s; es un fork",
+      en: "Fast travel in Breath of the Wild on PC with 42% less waiting: from 4.5 s to 2.6 s — a fork",
+      es: "El viaje rápido de Breath of the Wild en PC, con un 42 % menos de espera: de 4,5 a 2,6 s; es un fork",
     },
     tags: ["C++", "Vulkan", "Python"],
     images: [
-      image("savage-wind", 1280, 494, "Bar chart of the fast travel time at 60 fps: 4.5 s without load_fast and 2.6 s with it", "Gráfico de barras del tiempo del viaje rápido a 60 fps: 4,5 s sin load_fast y 2,6 s con él"),
-      image("savage-wind-continue", 1280, 494, "Bar chart of the time to continue a saved game at 60 fps: 3.8 s without load_fast and 2.3 s with it", "Gráfico de barras del tiempo de continuar una partida a 60 fps: 3,8 s sin load_fast y 2,3 s con él"),
+      image("savage-wind", 1280, 494, "Bar chart of the fast travel time at 60 fps: 4.5 s without load_fast and 2.6 s with it, 42% less", "Gráfico de barras del tiempo del viaje rápido a 60 fps: 4,5 s sin load_fast y 2,6 s con él, un 42 % menos"),
+      image("savage-wind-load", 1280, 494, "Bar chart of the time to load a saved game at 60 fps: 3.8 s without load_fast and 2.3 s with it, 40% less", "Gráfico de barras del tiempo de cargar una partida a 60 fps: 3,8 s sin load_fast y 2,3 s con él, un 40 % menos"),
     ],
   },
   {
@@ -266,8 +266,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
   {
     name: "Price Watch",
     desc: {
-      en: "Only the real deals reach my inbox, checked against the median price",
-      es: "A mi correo solo llegan las ofertas de verdad, comparadas con el precio mediano",
+      en: "Runs by itself twice a day, on a schedule from my server: scrapes the HSN store, builds a price report and emails me only the real deals",
+      es: "Corre sola dos veces al día, programada desde mi servidor: scrapea la tienda de HSN, genera un reporte de precios y me manda al correo solo las ofertas de verdad",
     },
     tags: ["Python", "Playwright", "SQLite"],
     images: [
@@ -303,8 +303,8 @@ export const work: { name: string; site?: string; repo?: string; desc: Text; tag
   {
     name: "Gym App",
     desc: {
-      en: "Tells you the next set and the weight to lift, from my own server",
-      es: "Te dice la siguiente serie y el peso que toca, desde mi propio servidor",
+      en: "Tells you the next set and the weight to lift, with a custom double-progression algorithm, from my own server",
+      es: "Te dice la siguiente serie y el peso que toca, con un algoritmo de doble progresión personalizado, desde mi propio servidor",
     },
     tags: ["FastAPI", "SQLite", "Caddy"],
     images: [
