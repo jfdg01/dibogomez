@@ -1,6 +1,10 @@
 <script lang="ts">
   import {
     email,
+    exams,
+    examsHref,
+    examsPhone,
+    examsSlide,
     figures,
     footer,
     githubHref,
@@ -14,6 +18,7 @@
     thesisHref,
     work,
     workKicker,
+    type Image,
     type Lang,
   } from "./content.ts";
 
@@ -22,7 +27,7 @@
   const url = $derived(site + paths[lang]);
 
   const row =
-    "flex items-baseline justify-between gap-5 px-1 py-[22px] transition-[padding-left,color] duration-200 ease-[ease]";
+    "flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 min-[541px]:flex-nowrap px-1 py-[22px] transition-[padding-left,color] duration-200 ease-[ease]";
 </script>
 
 <svelte:head>
@@ -39,6 +44,17 @@
 </svelte:head>
 
 <main class="relative mx-auto max-w-[640px] px-7">
+  {#snippet shot(image: Image, size: string)}
+    <img
+      class="h-auto rounded-lg border border-line {size}"
+      src={image.src}
+      alt={image.alt[lang]}
+      width={image.width}
+      height={image.height}
+      loading="lazy"
+    />
+  {/snippet}
+
   {#snippet flag(l: Lang)}
     <span class="size-4 shrink-0 overflow-hidden rounded-full border border-line">
       {#if l === "es"}
@@ -142,6 +158,29 @@
   <hr class="my-[60px] border-0 border-t border-line" />
 
   <section>
+    <h2
+      class="mb-2.5 font-sans text-[clamp(1.7rem,5vw,2.4rem)] leading-[1.08] font-medium tracking-[-0.02em]"
+    >
+      {exams.title[lang]}
+    </h2>
+    <span class="font-mono text-[0.78rem] tracking-[0.06em] text-accent uppercase">{exams.status[lang]}</span>
+    <p class="mt-5 max-w-[34em] text-body">{exams.body[lang]}</p>
+    {@render shot(examsSlide, "relative left-1/2 mt-[38px] w-[min(1000px,100vw-56px)] max-w-none -translate-x-1/2")}
+    <div class="mt-5 grid grid-cols-2 gap-5">
+      {#each examsPhone as image (image.src)}
+        {@render shot(image, "w-full")}
+      {/each}
+    </div>
+    <p class="mt-4 font-mono text-[0.72rem] tracking-[0.04em] text-muted">{exams.caption[lang]}</p>
+    <a
+      class="mt-[30px] inline-block border-b border-accent-soft pb-0.5 font-mono text-[0.82rem] tracking-[0.04em] text-accent"
+      href={examsHref}>{exams.more[lang]}</a
+    >
+  </section>
+
+  <hr class="my-[60px] border-0 border-t border-line" />
+
+  <section>
     <p class="mb-[26px] font-mono text-[0.72rem] tracking-[0.18em] text-muted uppercase">
       {workKicker[lang]}
     </p>
@@ -150,7 +189,7 @@
         <li class="border-t border-line last:border-b">
           {#snippet cells()}
             <span class="font-sans text-[1.2rem] font-medium tracking-[-0.01em]">{item.name}</span
-            ><span class="flex-1 text-[0.95rem] text-muted max-[540px]:hidden">{item.desc[lang]}</span
+            ><span class="flex-1 text-[0.95rem] text-muted max-[540px]:order-last max-[540px]:basis-full">{item.desc[lang]}</span
             ><span
               class="font-mono text-[0.72rem] tracking-[0.05em] whitespace-nowrap text-muted uppercase"
               >{item.meta}</span
@@ -160,6 +199,9 @@
             <a class="{row} hover:pl-3.5 hover:text-accent" href={item.href}>{@render cells()}</a>
           {:else}
             <div class={row}>{@render cells()}</div>
+          {/if}
+          {#if item.image}
+            {@render shot(item.image, item.image.width > item.image.height ? "mb-7 w-full" : "mb-7 w-[280px]")}
           {/if}
         </li>
       {/each}

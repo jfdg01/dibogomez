@@ -1,5 +1,6 @@
 export type Lang = "en" | "es";
 type Text = Record<Lang, string>;
+export type Image = { src: string; alt: Text; width: number; height: number };
 
 export const site = "https://dibogomez.com";
 export const paths: Record<Lang, string> = { en: "/", es: "/es/" };
@@ -59,17 +60,17 @@ export const thesisHref = "https://github.com/jfdg01/jetson";
 
 export const figures: { value: Text; label: Text }[] = [
   {
-    value: { en: "62%", es: "62 %" },
+    value: { en: "62.6%", es: "62,6 %" },
     label: {
-      en: "language grounding on-device — beats the full-precision GPU reference",
-      es: "localización por lenguaje en el dispositivo; supera a la referencia en GPU a precisión completa",
+      en: "language grounding on-device — no measurable loss against the GPU reference",
+      es: "localización por lenguaje en el dispositivo, sin pérdida medible frente a la referencia en GPU",
     },
   },
   {
-    value: { en: "85%", es: "85 %" },
+    value: { en: "85.2%", es: "85,2 %" },
     label: {
-      en: "tracking lock held through motion and occlusion",
-      es: "objetivo fijado a través del movimiento y las oclusiones",
+      en: "when it finds the target again near where it last was — 63.1% on the full frame",
+      es: "al volver a localizar el objetivo cerca de donde estaba; 63,1 % con el fotograma entero",
     },
   },
   {
@@ -81,17 +82,72 @@ export const figures: { value: Text; label: Text }[] = [
   },
 ];
 
+export const exams = {
+  title: { en: "Exams that show you the slide", es: "Exámenes que te enseñan la diapositiva" },
+  status: { en: "In use", es: "En uso" },
+  body: {
+    en: "I built it to study for my own exams. Every question shows the slide it came from as soon as you answer, and says why the option you picked is wrong. The ones you miss come back until you know them, and the start page gives your odds of passing today. The core is written in Rust and runs both on the server and, as WebAssembly, in the browser.",
+    es: "La hice para preparar mis propios exámenes. Cada pregunta enseña la diapositiva de la que sale en cuanto respondes, y dice por qué falla la opción que elegiste. Las que fallas vuelven hasta que las sabes, y la portada da tu probabilidad de aprobar hoy. El núcleo está en Rust, y corre en el servidor y, como WebAssembly, en el navegador.",
+  },
+  caption: {
+    en: "A made-up subject. The app is in Spanish.",
+    es: "La materia es inventada.",
+  },
+  more: { en: "Read the repository →", es: "Lee el repositorio →" },
+} satisfies Record<string, Text>;
+
+export const examsHref = "https://github.com/jfdg01/examenes";
+
+export const examsSlide: Image = {
+  src: "/projects/exams-slide.webp",
+  alt: {
+    en: "A question about the Moon with the wrong and the right answer explained, next to the slide it came from",
+    es: "Una pregunta sobre la Luna con la respuesta mala y la buena explicadas, junto a la diapositiva de la que sale",
+  },
+  width: 2000,
+  height: 1032,
+};
+
+export const examsPhone: Image[] = [
+  {
+    src: "/projects/exams-home.webp",
+    alt: {
+      en: "The start page of a subject on a phone: what you know, your odds of passing and the topics",
+      es: "La portada de una materia en el móvil: lo que sabes, tu probabilidad de aprobar y los temas",
+    },
+    width: 700,
+    height: 1514,
+  },
+  {
+    src: "/projects/exams-answer.webp",
+    alt: {
+      en: "The same question about the Moon on a phone",
+      es: "La misma pregunta sobre la Luna en el móvil",
+    },
+    width: 700,
+    height: 1514,
+  },
+];
+
 export const workKicker: Text = { en: "Selected work", es: "Proyectos seleccionados" };
 
-export const work: { name: string; href?: string; desc: Text; meta: string }[] = [
+export const work: { name: string; href?: string; desc: Text; meta: string; image?: Image }[] = [
   {
-    name: "Academy Management",
-    href: "https://github.com/jfdg01/academy-management-app",
+    name: "Atelier",
     desc: {
-      en: "Full-stack platform — enrolment, grading, Stripe payments",
-      es: "Plataforma full-stack: matrículas, notas y pagos con Stripe",
+      en: "An illustration studio on my own GPU: draft, refine, extend and split a picture into layers",
+      es: "Un taller de ilustración en mi propia GPU: boceto, retoque, ampliación y separación en capas",
     },
-    meta: "Spring Boot · SvelteKit",
+    meta: "FastAPI · Svelte",
+    image: {
+      src: "/projects/atelier.webp",
+      alt: {
+        en: "Atelier showing a drawing of a lighthouse at night, with its actions and its recipe",
+        es: "Atelier con un dibujo de un faro de noche, sus acciones y su receta",
+      },
+      width: 1280,
+      height: 800,
+    },
   },
   {
     name: "Rebusca",
@@ -103,13 +159,21 @@ export const work: { name: string; href?: string; desc: Text; meta: string }[] =
     meta: "Python · Linux",
   },
   {
-    name: "Lumina",
-    href: "https://github.com/jfdg01/lumina-mobile",
+    name: "turnon",
     desc: {
-      en: "Turns a tablet into a digital lightbox for artists",
-      es: "Convierte una tableta en una mesa de luz digital para artistas",
+      en: "Wakes, reboots and shuts down my PC from my phone, and opens a coding agent on it",
+      es: "Enciende, reinicia y apaga mi PC desde el móvil, y abre en él un agente de programación",
     },
-    meta: "React Native",
+    meta: "Rust · Svelte",
+    image: {
+      src: "/projects/turnon.webp",
+      alt: {
+        en: "turnon on a phone: buttons to start an agent, reboot into Windows and shut down",
+        es: "turnon en el móvil: botones para abrir un agente, reiniciar en Windows y apagar",
+      },
+      width: 700,
+      height: 926,
+    },
   },
   {
     name: "Cárdenas Pacheco",
@@ -119,6 +183,76 @@ export const work: { name: string; href?: string; desc: Text; meta: string }[] =
       es: "Portfolio de una artista, con cargas instantáneas y varios idiomas",
     },
     meta: "SvelteKit · Tailwind",
+  },
+  {
+    name: "Voodoo",
+    desc: {
+      en: "Point of sale for a real shop, built as an Odoo module; in development",
+      es: "El punto de venta de una tienda real, hecho como un módulo de Odoo; en desarrollo",
+    },
+    meta: "Odoo · Python",
+  },
+  {
+    name: "Fitbit Air Alerts",
+    href: "https://github.com/jfdg01/fitbit-air-heart-rate-alerts",
+    desc: {
+      en: "Alerts you when your heart rate leaves the target zone, with no Internet permission — a fork of Heart Alert",
+      es: "Avisa cuando el pulso sale de la zona elegida, sin permiso de Internet; es un fork de Heart Alert",
+    },
+    meta: "Android",
+  },
+  {
+    name: "Savage Wind",
+    href: "https://github.com/jfdg01/SavageWindRecomp",
+    desc: {
+      en: "Performance work on a native PC port of Breath of the Wild: fast travel down from 4.5 s to 2.6 s — a fork",
+      es: "Rendimiento de un port nativo a PC de Breath of the Wild: el viaje rápido baja de 4,5 a 2,6 s; es un fork",
+    },
+    meta: "C++",
+  },
+  {
+    name: "Academy Management",
+    href: "https://github.com/jfdg01/academy-management-app",
+    desc: {
+      en: "Full-stack platform — enrolment, grading, Stripe payments",
+      es: "Plataforma full-stack: matrículas, notas y pagos con Stripe",
+    },
+    meta: "Spring Boot · SvelteKit",
+  },
+  {
+    name: "Bombilla",
+    desc: {
+      en: "Controls a Tuya light bulb over the local network, without the cloud",
+      es: "Controla una bombilla Tuya por la red local, sin la nube",
+    },
+    meta: "Tauri · Rust",
+    image: {
+      src: "/projects/bulb.webp",
+      alt: {
+        en: "The bulb app, with sliders for colour, saturation and brightness",
+        es: "La app de la bombilla, con el color, la saturación y la intensidad",
+      },
+      width: 700,
+      height: 766,
+    },
+  },
+  {
+    name: "md-to-pdf",
+    href: "https://github.com/jfdg01/md-to-pdf",
+    desc: {
+      en: "Turns Markdown into a PDF with a cover, contents and running headers",
+      es: "Convierte Markdown en un PDF con portada, índice y cabeceras",
+    },
+    meta: "Python",
+  },
+  {
+    name: "Lumina",
+    href: "https://github.com/jfdg01/lumina-mobile",
+    desc: {
+      en: "Turns a tablet into a digital lightbox for artists",
+      es: "Convierte una tableta en una mesa de luz digital para artistas",
+    },
+    meta: "React Native",
   },
   {
     name: "Gym App",
