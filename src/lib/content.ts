@@ -1,323 +1,412 @@
-import type { icons } from "./icons.ts";
-
 export type Lang = "en" | "es";
-export type Tag = keyof typeof icons;
 type Text = Record<Lang, string>;
-export type Image = { src: string; alt: Text; width: number; height: number };
+type File = { src: string; width: number; height: number };
+export type Image = File & { alt: Text; mini: string; phone?: File };
+export type Clip = { name: string; alt: Text; caption: Text };
+export type Moves = "cilindro" | "diagonal" | "sube" | "esquinas";
 
-const image = (name: string, width: number, height: number, en: string, es: string): Image => ({
-  src: `/projects/${name}.webp`,
+const file = (name: string, width: number, height: number): File => ({ src: `/img/${name}.webp`, width, height });
+
+const image = (name: string, width: number, height: number, en: string, es: string, phone?: File): Image => ({
+  ...file(name, width, height),
+  mini: `/img/${name}-mini.webp`,
   alt: { en, es },
-  width,
-  height,
+  phone,
 });
 
 export const site = "https://dibogomez.com";
 export const paths: Record<Lang, string> = { en: "/", es: "/es/" };
 export const locales: Record<Lang, string> = { en: "en_US", es: "es_ES" };
+export const name = "Javier Dibo Gómez";
+export const email = "contact@dibogomez.com";
+export const githubHref = "https://github.com/jfdg01";
+export const linkedinHref = "https://www.linkedin.com/in/jfdg01/";
+export const cvHref: Record<Lang, string> = {
+  en: "/cv/javier-dibo-gomez-en.pdf",
+  es: "/cv/javier-dibo-gomez-es.pdf",
+};
 
 export const meta = {
-  title: {
-    en: "Javier Dibo Gómez — Software Engineer",
-    es: "Javier Dibo Gómez — Ingeniero de software",
-  },
+  title: { en: `${name}, software & AI engineer`, es: `${name}, ingeniero de software e IA` },
   description: {
-    en: "Software engineer. Edge-AI research. MSc Computer Engineering + MSc Cybersecurity, Universidad de Jaén.",
-    es: "Ingeniero de software. Investigación en edge AI. Máster en Ingeniería Informática + Máster en Ciberseguridad, Universidad de Jaén.",
+    en: "Software & AI engineer. My thesis runs a vision-language model on a 15 W board, with no cloud, to steer a drone.",
+    es: "Ingeniero de software e IA. Mi TFM ejecuta un modelo de visión y lenguaje en una placa de 15 W, sin nube, para guiar un dron.",
   },
+  ogAlt: {
+    en: `A motorboat tracked by a green box, seen from a drone, with the name ${name}`,
+    es: `Una lancha seguida por una caja verde, vista desde un dron, con el nombre de ${name}`,
+  },
+} satisfies Record<string, Text>;
+
+export const knowsAbout: Record<Lang, string[]> = {
+  en: ["Vision-language models", "AI on embedded devices", "Software development"],
+  es: ["Modelos de visión y lenguaje", "IA en dispositivos embebidos", "Desarrollo de software"],
+};
+
+export const ui = {
+  nav: { en: "Main", es: "Principal" },
+  contact: { en: "Contact", es: "Contacto" },
   langName: { en: "English", es: "Español" },
-  langPicker: { en: "Language", es: "Idioma" },
   enlarge: { en: "Enlarge the picture", es: "Ampliar la foto" },
+  enlarged: { en: "Enlarged picture", es: "Foto ampliada" },
   picture: { en: "Picture", es: "Foto" },
+  video: { en: "Video", es: "Vídeo" },
   previous: { en: "Previous picture", es: "Foto anterior" },
   next: { en: "Next picture", es: "Foto siguiente" },
   close: { en: "Close", es: "Cerrar" },
-  onGithub: { en: "on GitHub", es: "en GitHub" },
 } satisfies Record<string, Text>;
 
-export const header = {
+export const movement: Record<Lang, Record<"busca" | "objeto" | "voz" | "destino" | "para" | "mueve", string>> = {
+  en: { busca: "searching…", objeto: "the drone", voz: "your voice", destino: "here", para: "Stop the carousel", mueve: "Move the carousel" },
+  es: { busca: "buscando…", objeto: "el dron", voz: "tu voz", destino: "aquí", para: "Parar el carrusel", mueve: "Mover el carrusel" },
+};
+
+export const intro = {
+  job: { en: "Software & AI engineer", es: "Ingeniero de software e IA" },
   tagline: {
-    en: "Software engineer & edge-AI researcher",
-    es: "Ingeniero de software e investigador en edge AI",
+    en: "My thesis runs a vision-language model on a 15 W board, with no cloud, to steer a drone.",
+    es: "Mi TFM ejecuta un modelo de visión y lenguaje en una placa de 15 W, sin nube, para guiar un dron.",
   },
-  ledeBefore: {
-    en: "Currently completing a double master's — Computer Engineering and Cybersecurity — at the ",
-    es: "Termino un doble máster —Ingeniería Informática y Ciberseguridad— en la ",
+  video: {
+    en: "A motorboat turns in front of some buildings, seen from a drone, with a green box that follows it",
+    es: "Una lancha gira frente a unos edificios, vista desde un dron, con una caja verde que la sigue",
   },
-  ledeLink: { en: "Universidad de Jaén", es: "Universidad de Jaén" },
-  ledeAfter: {
-    en: ". I build systems end-to-end and prefer them simple and correct — and I deploy and run my own services on Linux servers.",
-    es: ". Construyo sistemas de principio a fin y los prefiero simples y correctos, y despliego y gestiono mis propios servicios en servidores Linux.",
+  facts: {
+    en: "100% remote from Spain, available from summer 2027. Native Spanish, English C1 (Cambridge) and French B2.",
+    es: "100 % remoto desde España, disponible desde el verano de 2027. Español nativo, inglés C1 (Cambridge) y francés B2.",
   },
+  cv: { en: "CV (PDF)", es: "CV en PDF" },
+  place: { en: "Jaén, Spain", es: "Jaén, España" },
 } satisfies Record<string, Text>;
 
-export const ledeHref = "https://www.ujaen.es";
-
-export const thesis = {
-  kicker: { en: "Master's thesis · featured", es: "Trabajo de fin de máster · destacado" },
+export const drone = {
   title: { en: "A drone you fly by talking to it", es: "Un dron que pilotas hablándole" },
-  status: { en: "In progress", es: "En curso" },
-  bodyBefore: { en: "Say ", es: "Dile " },
-  bodyQuote: {
-    en: '"follow the white car" or "switch to the motorbike"',
-    es: "«sigue al coche blanco» o «cambia a la moto»",
+  located: { en: "drone talking", es: "dron hablándole" },
+  body: {
+    en: "Say “follow the white car” or “switch to the motorbike”: it finds the target and moves the drone to keep it in sight. For now, the flight is in simulation.",
+    es: "Dile «sigue al coche blanco» o «cambia a la moto»: encuentra el objetivo y mueve el dron para no perderlo. El vuelo, de momento, es en simulación.",
   },
-  bodyAfter: {
-    en: ", and the system finds the target, locks on and steers the drone to keep it in frame. It all runs on a 15 W Jetson Orin Nano, with no cloud: a fine-tuned Qwen2-VL-2B, quantized to 1.65 GB, finds the target again about every two seconds, and a lightweight tracker holds it in between. I close the flight loop in simulation, and measure every stage on held-out data, failures included.",
-    es: ", y el sistema encuentra el objetivo, lo fija y mueve el dron para tenerlo en el encuadre. Todo corre en una Jetson Orin Nano de 15 W, sin nube: un Qwen2-VL-2B con fine-tuning, cuantizado a 1,65 GB, vuelve a localizar el objetivo cada dos segundos, más o menos, y un tracker ligero lo mantiene entre medias. Cierro el bucle de vuelo en simulación, y mido cada fase con datos reservados, con sus fallos.",
-  },
-  caption: {
-    en: "Green: the box the system holds. Red: the reference. Video from the UAV123 dataset.",
-    es: "En verde, la caja que mantiene el sistema; en rojo, la referencia. Vídeo del dataset UAV123.",
+  code: { en: "Drone code", es: "Código del dron" },
+  note: {
+    en: "The videos are real, from public datasets, and the box is the one the system gave. In the ones with a green box, the model runs on the board, and the tracking in between, on my PC.",
+    es: "Los vídeos son reales, de datasets públicos, y la caja es la que dio el sistema. En los de caja verde, el modelo corre en la placa, y el seguimiento entre medias, en mi PC.",
   },
 } satisfies Record<string, Text>;
 
-export const thesisHref = "https://github.com/jfdg01/jetson";
+export const droneHref = "https://github.com/jfdg01/jetson";
 
-export const thesisTags: Tag[] = ["Python", "PyTorch", "NVIDIA Jetson"];
-
-export const thesisImages: Image[] = [
-  image("drone", 1120, 630, "A road seen from a drone, with a red car inside a green box and a red box", "Una carretera vista desde un dron, con un coche rojo dentro de una caja verde y otra roja"),
-  image("drone-road", 1120, 630, "A road between palm trees seen from a drone: the boxes hold the grey car, next to a white one", "Una carretera entre palmeras vista desde un dron: las cajas siguen al coche gris, junto a uno blanco"),
-  image("drone-close", 1120, 630, "The red car from closer, inside the two boxes", "El coche rojo más cerca, dentro de las dos cajas"),
+export const clips: Clip[] = [
+  {
+    name: "estela",
+    alt: {
+      en: "A motorboat with a green box tows a person on a wakeboard",
+      es: "Una lancha con una caja verde arrastra a una persona en wakeboard",
+    },
+    caption: {
+      en: "“The white boat”, from closer. The person behind it does not confuse it.",
+      es: "«La lancha blanca», más de cerca. La persona que va detrás no la confunde.",
+    },
+  },
+  {
+    name: "deportivo",
+    alt: {
+      en: "A red sports car with a green box on a track, seen from a drone",
+      es: "Un deportivo rojo con una caja verde en una pista, visto desde un dron",
+    },
+    caption: {
+      en: "“The red car”, while it laps an empty track.",
+      es: "«El coche rojo», mientras da vueltas a una pista vacía.",
+    },
+  },
+  {
+    name: "cruce",
+    alt: {
+      en: "A junction full of cars and bikes, with a blue box on a light blue car",
+      es: "Un cruce lleno de coches y bicis, con una caja azul en un coche azul claro",
+    },
+    caption: {
+      en: "“The light blue car between the white one and the black one”. It finds it at a busy junction, with an earlier version of the system.",
+      es: "«El coche azul claro entre el blanco y el negro». Lo encuentra en un cruce lleno, con una versión anterior del sistema.",
+    },
+  },
 ];
 
 export const figures: { value: Text; label: Text }[] = [
   {
-    value: { en: "62.6%", es: "62,6 %" },
+    value: { en: "62.6%", es: "62,6 %" },
     label: {
-      en: "language grounding on-device — no measurable loss against the GPU reference",
-      es: "localización por lenguaje en el dispositivo, sin pérdida medible frente a la referencia en GPU",
+      en: "accuracy when locating by language on the board, with no measurable loss against the GPU",
+      es: "de acierto al localizar por lenguaje en la placa, sin pérdida medible frente a la GPU",
     },
   },
   {
-    value: { en: "85.2%", es: "85,2 %" },
+    value: { en: "85.2%", es: "85,2 %" },
     label: {
-      en: "when it finds the target again near where it last was — 63.1% on the full frame",
-      es: "al volver a localizar el objetivo cerca de donde estaba; 63,1 % con el fotograma entero",
+      en: "when it looks for the target again near where it was",
+      es: "al volver a buscar el objetivo cerca de donde estaba",
     },
   },
   {
     value: { en: "15 W", es: "15 W" },
-    label: {
-      en: "whole pipeline, on-device, no cloud",
-      es: "todo el sistema en el dispositivo, sin nube",
-    },
+    label: { en: "for the whole system, with no cloud", es: "para todo el sistema, sin nube" },
   },
 ];
 
-export const exams = {
+export const solanum = {
   title: { en: "Solanum: study to remember it a year from now", es: "Solanum: estudia para acordarte dentro de un año" },
-  status: { en: "In use", es: "En uso" },
   body: {
-    en: "AI turns the course slides into questions. You answer and get feedback on the spot: why each option is right or wrong, next to its slide. A memory model predicts your odds of getting each question right, and the app picks the ones you need to review today by itself. One Rust core runs on the server and, as WebAssembly, in the browser.",
-    es: "La IA convierte las diapositivas de clase en preguntas. Respondes y tienes el feedback al momento: por qué cada opción es buena o mala, junto a su diapositiva. Un modelo de memoria predice la probabilidad de que aciertes cada pregunta, y la app elige sola las que te toca repasar hoy. Un solo núcleo en Rust corre en el servidor y, como WebAssembly, en el navegador.",
+    en: "An agent turns the class slides into questions, and the app picks the ones you need to review today. It is already in use.",
+    es: "Un agente convierte las diapositivas de clase en preguntas, y la app elige las que te toca repasar hoy. Ya está en uso.",
   },
-  caption: {
-    en: "A made-up subject. The app is in Spanish.",
-    es: "La materia es inventada.",
+  code: { en: "Solanum code", es: "Código de Solanum" },
+  note: {
+    en: "Each option says why it is right or wrong. The subject is made up, and the app is in Spanish.",
+    es: "Cada opción dice por qué es buena o mala. La materia es inventada.",
   },
 } satisfies Record<string, Text>;
 
-export const examsHref = "https://github.com/jfdg01/examenes";
+export const solanumHref = "https://github.com/jfdg01/examenes";
 
-export const examsTags: Tag[] = ["Rust", "WebAssembly", "Svelte"];
-
-export const examsImages: Image[] = [
-  image("exams-slide", 2000, 1032, "A question about the Moon with the wrong and the right answer explained, next to the slide it came from", "Una pregunta sobre la Luna con la respuesta mala y la buena explicadas, junto a la diapositiva de la que sale"),
-  image("exams-start", 2000, 1032, "The start page of a subject: what you know, your odds of passing and the topics", "La portada de una materia: lo que sabes, tu probabilidad de aprobar y los temas"),
-  image("exams-phone", 2000, 1032, "The start page and the question about the Moon on a phone", "La portada y la pregunta sobre la Luna en el móvil"),
+export const solanumImages: Image[] = [
+  image("solanum-solucion", 2000, 1250, "A question about the Moon with the wrong and the right answer explained, next to the slide it came from", "Una pregunta sobre la Luna con la respuesta mala y la buena explicadas, junto a la diapositiva de la que sale", file("solanum-solucion-movil", 1170, 1920)),
+  image("solanum-inicio", 2000, 1250, "The start page of a subject: what you know and your odds of passing", "La portada de una materia: lo que sabes y tu probabilidad de aprobar", file("solanum-inicio-movil", 1170, 1920)),
+  image("solanum-trio", 2000, 1250, "Solanum on a phone: the start page, a question and its solution", "Solanum en el móvil: la portada, una pregunta y su solución", file("solanum-pregunta-movil", 1170, 1920)),
 ];
 
-export const workKicker: Text = { en: "Selected work", es: "Proyectos seleccionados" };
+export const workTitle: Text = { en: "More projects", es: "Más proyectos" };
+export const codeOf: Text = { en: "code", es: "Código de" };
 
-export const work: { name: string; site?: string; repo?: string; desc: Text; tags: Tag[]; images: Image[] }[] = [
+export type Panel = {
+  id: string;
+  look: string;
+  name: string;
+  desc: Text;
+  repo?: string;
+  moves?: Moves;
+  images: Image[];
+  credit?: { before: Text; links?: { text: string; href: string }[]; after?: Text };
+};
+
+export const panelsBefore: Panel[] = [
   {
+    id: "atelier",
+    look: "ancho atelier",
     name: "Atelier",
     desc: {
-      en: "From prompt to layered artwork: a diffusion model fine-tuned on Danbooru tags, running locally on my RTX 3090",
-      es: "Del prompt a la ilustración por capas: un modelo de difusión con fine-tuning sobre tags de Danbooru, en local en mi RTX 3090",
+      en: "From prompt to layered artwork, running locally on my RTX 3090.",
+      es: "Del prompt a la ilustración por capas, en local en mi RTX 3090.",
     },
-    tags: ["FastAPI", "Svelte", "SQLite"],
+    moves: "sube",
     images: [
-      image("atelier", 1280, 800, "Atelier showing a drawing of a lighthouse at night, with its actions and its recipe", "Atelier con un dibujo de un faro de noche, sus acciones y su receta"),
-      image("atelier-drafts", 1280, 800, "The start page of Atelier, with the prompt, the settings and six drafts", "La portada de Atelier, con el prompt, los ajustes y seis bocetos"),
-      image("atelier-sunset", 1280, 800, "Another draft in Atelier: the same lighthouse at sunset", "Otro boceto en Atelier: el mismo faro al atardecer"),
+      image("atelier-app", 2000, 1250, "The page of an illustration in Atelier, with its actions and its recipe", "La ficha de una ilustración en Atelier, con sus acciones y su receta", file("atelier-app-movil", 1170, 1920)),
+      image("atelier-obra", 2000, 1250, "The illustration: a woman with curly hair and an emerald headdress comes out of the water at sunset, whole and up close", "La ilustración: una mujer con el pelo rizado y un tocado de esmeraldas sale del agua al atardecer, entera y de cerca", file("atelier-obra-movil", 928, 1232)),
     ],
+    credit: {
+      before: {
+        en: "Sample illustration: Simbi, made with Midjourney, public domain.",
+        es: "Ilustración de muestra: Simbi, hecha con Midjourney, dominio público.",
+      },
+    },
   },
   {
-    name: "Claude Code setup",
-    desc: {
-      en: "Linter-style hooks in Rust hold my coding agent to the rules in code, not in prose. Its memories live apart, in a private repo that syncs between my machines",
-      es: "Hooks estilo linter, en Rust: las reglas de mi agente de programación son código, no texto. Sus memorias van aparte, en un repo privado que se sincroniza entre mis máquinas",
-    },
-    tags: ["Rust", "Claude Code", "Git"],
-    images: [
-      image("claude-setup", 1280, 628, "The three paths of a change: Ship goes straight to main, Show is reviewed after main, and Ask waits for an approval before the merge", "Los tres caminos de un cambio: Ship va directo a main, Show se revisa después de main y Ask espera una aprobación antes del merge"),
-    ],
-  },
-  {
+    id: "rebusca",
+    look: "verde",
     name: "Rebusca",
     repo: "https://github.com/jfdg01/rebusca",
     desc: {
-      en: "An automated Wallapop scraper wired to an AI, which sifts every batch of listings and keeps the best bargains",
-      es: "Un scraper automatizado de Wallapop conectado a la IA, que criba cada tanda de anuncios y se queda con los mejores chollos",
+      en: "An agent sifts the listings on Wallapop, a second-hand marketplace, and keeps the best bargains.",
+      es: "Un agente criba los anuncios de Wallapop y se queda con los mejores chollos.",
     },
-    tags: ["Python", "Linux", "Cloudflare"],
     images: [
-      image("rebusca", 700, 1148, "Rebusca on a phone: a made-up listing for a bicycle, with its price and buttons to keep or discard it", "Rebusca en el móvil: un anuncio inventado de una bicicleta, con su precio y los botones para guardarlo o descartarlo"),
-      image("rebusca-list", 700, 1148, "A search for bicycles in Rebusca, with its filters and the count of listings to review", "Una búsqueda de bicicletas en Rebusca, con sus filtros y la cuenta de anuncios por ver"),
+      image("rebusca-lista", 1170, 1920, "A search for bicycles in Rebusca, with its filters", "Una búsqueda de bicicletas en Rebusca, con sus filtros"),
+      image("rebusca-anuncio", 1170, 1920, "The listing of a red and blue children's bicycle for €52.50", "El anuncio de una bicicleta infantil roja y azul a 52,5 €"),
     ],
+    credit: {
+      before: { en: "Photo: ", es: "Foto: " },
+      links: [
+        { text: "Monroe", href: "https://commons.wikimedia.org/wiki/File:Kinderfahrrad.jpg" },
+        { text: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
+      ],
+      after: { en: ", cropped", es: ", recortada" },
+    },
   },
   {
-    name: "turnon",
-    desc: {
-      en: "My PC's power button, on my phone: my home server wakes it with Wake-on-LAN. All on my own machines, over a private Tailscale network with Pi-hole as its DNS",
-      es: "El botón de encendido de mi PC, en el móvil: mi servidor de casa lo despierta por Wake-on-LAN. Todo en mis máquinas, por una red privada de Tailscale con Pi-hole como DNS",
-    },
-    tags: ["Rust", "Svelte", "Tailscale"],
-    images: [
-      image("turnon", 700, 926, "turnon on a phone with the PC in Ubuntu: buttons to start an agent, reboot into Windows and shut down", "turnon en el móvil con el PC en Ubuntu: botones para abrir un agente, reiniciar en Windows y apagar"),
-      image("turnon-windows", 700, 926, "turnon with the PC in Windows, and a button to reboot into Ubuntu", "turnon con el PC en Windows, y un botón para reiniciar en Ubuntu"),
-      image("turnon-off", 700, 926, "turnon with the PC off, and a single button to wake it", "turnon con el PC apagado, y un solo botón para encenderlo"),
-    ],
-  },
-  {
-    name: "Cárdenas Pacheco",
-    site: "https://cardenaspacheco.com",
-    repo: "https://github.com/jfdg01/art-porfolio-cardenas-pachecho",
-    desc: {
-      en: "Freelance commission: a portfolio that puts an artist's work in front of buyers, in English and Spanish",
-      es: "Encargo como freelance: un portfolio que pone la obra de una artista delante de sus compradores, en español e inglés",
-    },
-    tags: ["SvelteKit", "Tailwind CSS", "Vercel"],
-    images: [
-      image("cardenas-pacheco", 1280, 800, "The home page of the portfolio of Cárdenas Pacheco", "La portada del portfolio de Cárdenas Pacheco"),
-      image("cardenas-pacheco-dama", 1280, 800, "The page of the drawing Dama, with a button to ask about it", "La página del dibujo Dama, con un botón para preguntar por la obra"),
-      image("cardenas-pacheco-albor", 1280, 800, "The page of the painting Albor, marked as sold", "La página de la pintura Albor, marcada como vendida"),
-    ],
-  },
-  {
-    name: "Voodoo",
-    desc: {
-      en: "Freelance commission for a real shop: stock and sales in one point of sale, built on Odoo — in development",
-      es: "Encargo como freelance para una tienda real: el stock y las ventas en un solo TPV, sobre Odoo; en desarrollo",
-    },
-    tags: ["Odoo", "Python", "PostgreSQL"],
-    images: [
-      image("voodoo", 1280, 666, "The till with a sale of made-up products on the left and the product buttons on the right", "La caja con una venta de productos inventados a la izquierda y los botones de los productos a la derecha"),
-      image("voodoo-payment", 1280, 666, "The payment of a made-up sale of 9.90 euros, with 10 euros in cash and the change", "El cobro de una venta inventada de 9,90 euros, con 10 euros en efectivo y el cambio"),
-    ],
-  },
-  {
+    id: "fitbit",
+    look: "rojo",
     name: "Fitbit Air Alerts",
     repo: "https://github.com/jfdg01/fitbit-air-heart-rate-alerts",
     desc: {
-      en: "Talks straight to the Fitbit Air, a closed band, through my own Bluetooth client, and warns you when your heart rate leaves the zone — a fork of Heart Alert",
-      es: "Conecto directo con la Fitbit Air, una pulsera cerrada, con mi propio cliente Bluetooth: te avisa si el pulso se sale de la zona. Fork de Heart Alert",
+      en: "Reads your resting heart rate from Health Connect, works out your zones with the Karvonen formula and warns you when you leave them.",
+      es: "Lee tu pulso en reposo de Health Connect, calcula tus zonas con la fórmula de Karvonen y te avisa si te sales.",
     },
-    tags: ["Kotlin", "Jetpack Compose", "Android"],
     images: [
-      image("fitbit-air-alerts", 700, 1502, "The app on a phone, with a demo heart rate and the target zone", "La app en el móvil, con un pulso de demostración y la zona elegida"),
-      image("fitbit-air-alerts-settings", 700, 1502, "The settings: the heart rate zones, the limits and the alert volume, with made-up data", "Los ajustes: las zonas de pulso, los límites y el volumen de la alerta, con datos inventados"),
-      image("fitbit-air-alerts-home", 700, 1502, "The start screen, with a button to connect the band", "La pantalla de inicio, con el botón para conectar la pulsera"),
+      image("fitbit-zonas", 700, 1149, "Zones Z1 to Z5, worked out from the age and the resting heart rate", "Las zonas Z1 a Z5, calculadas con la edad y el pulso en reposo"),
+      image("fitbit-pulso", 700, 1149, "The live heart rate: 128 beats per minute, in the zone", "El pulso en directo: 128 pulsaciones por minuto, en zona"),
     ],
   },
   {
-    name: "Savage Wind",
-    repo: "https://github.com/jfdg01/SavageWindRecomp",
-    desc: {
-      en: "Fast travel in Breath of the Wild on PC with 42% less waiting: from 4.5 s to 2.6 s — a fork",
-      es: "El viaje rápido de Breath of the Wild en PC, con un 42 % menos de espera: de 4,5 a 2,6 s; es un fork",
-    },
-    tags: ["C++", "Vulkan", "Python"],
-    images: [
-      image("savage-wind", 1280, 494, "Bar chart of the fast travel time at 60 fps: 4.5 s without load_fast and 2.6 s with it, 42% less", "Gráfico de barras del tiempo del viaje rápido a 60 fps: 4,5 s sin load_fast y 2,6 s con él, un 42 % menos"),
-      image("savage-wind-load", 1280, 494, "Bar chart of the time to load a saved game at 60 fps: 3.8 s without load_fast and 2.3 s with it, 40% less", "Gráfico de barras del tiempo de cargar una partida a 60 fps: 3,8 s sin load_fast y 2,3 s con él, un 40 % menos"),
-    ],
-  },
-  {
-    name: "Academy Management",
-    repo: "https://github.com/jfdg01/academy-management-app",
-    desc: {
-      en: "A whole academy in one app: enrolment, grades and Stripe payments",
-      es: "Una academia entera en una app: matrículas, notas y pagos con Stripe",
-    },
-    tags: ["Spring Boot", "SvelteKit", "PostgreSQL"],
-    images: [
-      image("academy", 1280, 1018, "The class list of the academy, with made-up classes, levels and prices", "La lista de clases de la academia, con clases, niveles y precios inventados"),
-      image("academy-students", 1280, 1018, "The student list, with made-up students and their enrolment", "La lista de alumnos, con alumnos inventados y su matrícula"),
-      image("academy-home", 1280, 1018, "The administrator's start page, with a card for each section", "La portada del administrador, con una tarjeta por sección"),
-    ],
-  },
-  {
-    name: "Bombilla",
-    desc: {
-      en: "A smart bulb that works without the cloud",
-      es: "Una bombilla inteligente que funciona sin la nube",
-    },
-    tags: ["Tauri", "Rust", "Svelte"],
-    images: [
-      image("bulb", 700, 766, "The bulb app, with sliders for colour, saturation and brightness", "La app de la bombilla, con el color, la saturación y la intensidad"),
-      image("bulb-white", 700, 766, "The app in white mode, with only the brightness", "La app en modo normal, solo con la intensidad"),
-      image("bulb-off", 700, 766, "The app with the bulb off, and a button to turn it on", "La app con la bombilla apagada, y el botón para encenderla"),
-    ],
-  },
-  {
-    name: "Price Watch",
-    desc: {
-      en: "Runs by itself twice a day, on a schedule from my server: scrapes the HSN store, builds a price report and emails me only the real deals",
-      es: "Corre sola dos veces al día, programada desde mi servidor: scrapea la tienda de HSN, genera un reporte de precios y me manda al correo solo las ofertas de verdad",
-    },
-    tags: ["Python", "Playwright", "SQLite"],
-    images: [
-      image("price-watch", 1280, 1208, "An email from Price Watch with made-up offers, each compared with its median price", "Un correo de Price Watch con ofertas inventadas, cada una comparada con su precio mediano"),
-    ],
-  },
-  {
-    name: "md-to-pdf",
-    repo: "https://github.com/jfdg01/md-to-pdf",
-    desc: {
-      en: "Markdown in, finished report out: cover, contents and running headers",
-      es: "Entra Markdown y sale un informe acabado, con portada, índice y cabeceras",
-    },
-    tags: ["Python", "Markdown", "CSS"],
-    images: [
-      image("md-to-pdf", 1280, 810, "Two pages of a PDF made with md-to-pdf: the cover and a page with a table", "Dos páginas de un PDF hecho con md-to-pdf: la portada y una página con una tabla"),
-      image("md-to-pdf-contents", 1280, 810, "Two more pages of the PDF: the contents and a page with a block of code", "Otras dos páginas del PDF: el índice y una página con un bloque de código"),
-    ],
-  },
-  {
-    name: "Lumina",
-    repo: "https://github.com/jfdg01/lumina-mobile",
-    desc: {
-      en: "Turns a tablet into a lightbox for artists",
-      es: "Convierte una tableta en una mesa de luz para artistas",
-    },
-    tags: ["React Native", "Expo", "TypeScript"],
-    images: [
-      image("lumina", 1280, 760, "Lumina in edit mode: a flower inside a dashed frame over a grid, with its controls", "Lumina en modo edición: una flor en un marco discontinuo sobre una cuadrícula, con sus controles"),
-      image("lumina-lightbox", 1280, 760, "Lumina as a lightbox: only the flower on the screen, ready to trace", "Lumina como mesa de luz: solo la flor en la pantalla, lista para calcar"),
-    ],
-  },
-  {
+    id: "gym",
+    look: "menta",
     name: "Gym App",
     desc: {
-      en: "Tells you the next set and the weight to lift, with a custom double-progression algorithm, from my own server",
-      es: "Te dice la siguiente serie y el peso que toca, con un algoritmo de doble progresión personalizado, desde mi propio servidor",
+      en: "Works out the weight of the next set by itself, and knows the plates of each machine.",
+      es: "Calcula sola el peso de la siguiente serie, y conoce las placas de cada máquina.",
     },
-    tags: ["FastAPI", "SQLite", "Caddy"],
     images: [
-      image("gym", 700, 1364, "The gym app on a phone, with a finished set and the rest timer", "La app del gimnasio en el móvil, con una serie hecha y el descanso en marcha"),
-      image("gym-home", 700, 1364, "The start page of the app, with a routine for each kind of training", "La portada de la app, con una rutina por cada tipo de entrenamiento"),
-      image("gym-set", 700, 1364, "The app before the first set, with the weight and the repetitions", "La app antes de la primera serie, con el peso y las repeticiones"),
+      image("gym-placas", 1080, 1773, "Editing a plate machine: minimum, increment, maximum and a drawing of the weight stack", "La edición de una máquina de placas: mínimo, incremento, máximo y la pila de pesos dibujada"),
+      image("gym-calendario", 1080, 1773, "The calendar for December, with the sessions done", "El calendario de diciembre, con las sesiones hechas"),
+      image("gym-serie", 1080, 1773, "Assisted pull-ups: two sets with the weight and the repetitions already filled in", "Dominadas asistidas: dos series con el peso y las repeticiones ya puestos"),
+    ],
+  },
+  {
+    id: "cardenas-pacheco",
+    look: "ancho arena",
+    name: "Cárdenas Pacheco",
+    desc: {
+      en: "Commission: an artist shows their work to buyers in two languages.",
+      es: "Encargo: una artista enseña su obra a sus compradores en dos idiomas.",
+    },
+    moves: "esquinas",
+    images: [
+      image("cardenas-todas", 2000, 1250, "The whole portrait gallery: fifteen works", "La galería completa de retratos: quince obras", file("cardenas-todas-movil", 780, 1280)),
+      image("cardenas-paseo", 2000, 1250, "The entrance to the portrait room", "La entrada a la sala de retratos", file("cardenas-paseo-movil", 780, 1280)),
+      image("cardenas-dama", 2000, 1250, "The page of the painting Dama, a woman seen from behind", "La ficha del cuadro Dama, una mujer de espaldas", file("cardenas-dama-movil", 780, 1280)),
+    ],
+  },
+  {
+    id: "turnon",
+    look: "lila",
+    name: "turnon",
+    desc: {
+      en: "I turn on my PC from my phone, over a private network.",
+      es: "Enciendo mi PC desde el móvil, por una red privada.",
+    },
+    images: [
+      image("turnon-ubuntu", 700, 926, "The remote with the PC in Ubuntu", "El mando con el PC en Ubuntu"),
+      image("turnon-windows", 700, 926, "The remote with the PC in Windows", "El mando con el PC en Windows"),
+    ],
+  },
+  {
+    id: "bombilla",
+    look: "tostado",
+    name: "Bombilla",
+    desc: {
+      en: "A smart bulb that works without the cloud.",
+      es: "Una bombilla inteligente que funciona sin la nube.",
+    },
+    images: [
+      image("bombilla-color", 700, 766, "The remote for the bulb, in orange", "El mando de la bombilla en color naranja"),
+      image("bombilla-blanca", 700, 766, "The remote for the bulb, in white light", "El mando de la bombilla en luz blanca"),
     ],
   },
 ];
 
-export const footer = {
-  place: { en: "Jaén, Spain", es: "Jaén, España" },
+export const savage = {
+  cut: { en: "−42%", es: "−42 %" },
+  cutLabel: { en: "waiting on every fast travel", es: "de espera en cada viaje rápido" },
+  before: { en: "Before", es: "Antes" },
+  now: { en: "Now", es: "Ahora" },
+  body: {
+    en: "Breath of the Wild, native on PC. It is my fork of ",
+    es: "Breath of the Wild, nativo en PC. Es mi fork de ",
+  },
+  bodyAfter: {
+    en: ", an external project: I cut the loading times and make it run on old graphics cards.",
+    es: ", un proyecto externo: recorto las cargas y lo hago correr en gráficas viejas.",
+  },
+  code: { en: "Code of my fork", es: "Código de mi fork" },
+  card: { en: "GTX 660, from 2012", es: "GTX 660, de 2012" },
+  cardLabel: {
+    en: "2560×1440 at 60 fps, with one generated frame for each real frame.",
+    es: "2560×1440 a 60 fps, con un frame generado por cada frame real.",
+  },
+  credit: { en: "Artwork: © Nintendo", es: "Ilustración: © Nintendo" },
 } satisfies Record<string, Text>;
 
-export const githubHref = "https://github.com/jfdg01";
-export const email = "contact@dibogomez.com";
+export const savageBars: { title: Text; before: number; now: number }[] = [
+  { title: { en: "Fast travel", es: "Viaje rápido" }, before: 4.5, now: 2.6 },
+  { title: { en: "Loading a saved game", es: "Cargar la partida" }, before: 3.8, now: 2.3 },
+];
+
+export const savageImage = image("zelda", 1920, 1080, "Cover art of The Legend of Zelda: Breath of the Wild: Link looks over Hyrule from the top of a rock", "Carátula de The Legend of Zelda: Breath of the Wild: Link mira Hyrule desde lo alto de una roca");
+
+export const panelsAfter: Panel[] = [
+  {
+    id: "lumina",
+    look: "negro",
+    name: "Lumina",
+    repo: "https://github.com/jfdg01/lumina-mobile",
+    desc: {
+      en: "A light table for artists: you cast the drawing on the canvas with a projector, and move it and scale it from the tablet.",
+      es: "Una mesa de luz para artistas: proyectas el dibujo sobre el lienzo con un proyector, y lo mueves y lo escalas desde la tableta.",
+    },
+    images: [
+      image("lumina-edicion", 2000, 1251, "Edit mode: the drawing of a flower with the grid and the controls", "Modo edición: el dibujo de una flor con la cuadrícula y los controles"),
+      image("lumina-vista", 2000, 1251, "View mode: only the flower, ready to project", "Modo visualización: solo la flor, lista para proyectar"),
+    ],
+  },
+  {
+    id: "md-to-pdf",
+    look: "cielo",
+    name: "md-to-pdf",
+    repo: "https://github.com/jfdg01/md-to-pdf",
+    desc: {
+      en: "Markdown goes in, and a report comes out with a cover, contents and running headers.",
+      es: "Entra Markdown y sale un informe con portada, índice y cabeceras.",
+    },
+    images: [
+      image("md-texto", 2000, 1250, "The Markdown of a guide, with a title, a paragraph and a table", "El Markdown de una guía, con un título, un párrafo y una tabla"),
+      image("md-pagina", 1519, 950, "The same section in the PDF, typeset and with the table numbered", "La misma sección en el PDF, maquetada y con la tabla numerada"),
+    ],
+  },
+  {
+    id: "voodoo",
+    look: "ancho salvia",
+    name: "Voodoo",
+    desc: {
+      en: "Commission in development: the stock and the sales of a shop in a single point of sale.",
+      es: "Encargo en desarrollo: el stock y las ventas de una tienda en un solo TPV.",
+    },
+    images: [
+      image("voodoo", 1280, 666, "The point of sale: the ticket on the left and the products by colour on the right", "El TPV: el tique a la izquierda y los productos por colores a la derecha"),
+    ],
+  },
+  {
+    id: "academy",
+    look: "indigo",
+    name: "Academy Management",
+    repo: "https://github.com/jfdg01/academy-management-app",
+    desc: {
+      en: "The enrolments, grades and payments of an academy in one app.",
+      es: "Matrículas, notas y pagos de una academia en una app.",
+    },
+    images: [
+      image("academy-inicio", 1280, 1018, "The administrator's panel, with classes, students and teachers", "El panel del administrador, con clases, alumnos y profesores"),
+      image("academy-clases", 1280, 1018, "The list of classes, with level, hours and price", "La lista de clases, con nivel, horas y precio"),
+    ],
+  },
+  {
+    id: "price-watch",
+    look: "rosa",
+    name: "Price Watch",
+    desc: {
+      en: "Checks a shop twice a day and writes to me only when there is a real deal.",
+      es: "Mira una tienda dos veces al día y me escribe solo si hay una oferta de verdad.",
+    },
+    images: [
+      image("price-watch", 1280, 1208, "The email with the deals, sorted from S to C", "El correo de ofertas, ordenadas de la S a la C"),
+    ],
+  },
+  {
+    id: "claude-setup",
+    look: "ancho mostaza",
+    name: "Claude Code setup",
+    desc: {
+      en: "The rules of my coding agent are code in Rust, not text.",
+      es: "Las reglas de mi agente de programación son código en Rust, no texto.",
+    },
+    images: [
+      image("claude-setup", 1280, 628, "The three paths of a change: Ship, Show and Ask", "Los tres caminos de un cambio: Ship, Show y Ask"),
+    ],
+  },
+];
