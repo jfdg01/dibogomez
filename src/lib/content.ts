@@ -53,10 +53,24 @@ export const thesis = {
     en: " — and the system turns the phrase into a bounding box, holds the lock through motion and occlusion, and drives the drone and gimbal to keep the target framed. Under the hood: a fine-tuned Qwen2-VL-2B, quantized to Q8_0 (1.65 GB) so the whole loop fits a 15 W Jetson Orin Nano with no cloud. A two-tier follow loop re-anchors with the VLM roughly every two seconds and coasts on a lightweight tracker in between, re-grounding on loss. I build it in pre-registered stages — single-frame grounding, then persistent tracking, then closing the loop to flight in simulation — each measured on held-out data at IoU@0.25, with the failures kept in the record rather than swept under it.",
     es: "— y el sistema convierte la frase en una caja delimitadora, mantiene el objetivo fijado a través del movimiento y las oclusiones, y mueve el dron y el gimbal para tenerlo en el encuadre. Por dentro: un Qwen2-VL-2B ajustado con fine-tuning y cuantizado a Q8_0 (1,65 GB), para que todo el bucle quepa en una Jetson Orin Nano de 15 W, sin nube. Un bucle de seguimiento de dos niveles vuelve a localizar el objetivo con el VLM cada dos segundos, más o menos, y entre medias avanza con un tracker ligero, que vuelve a localizarlo si lo pierde. Lo construyo por fases registradas de antemano —localización en un solo fotograma, después seguimiento persistente, después el bucle cerrado hasta el vuelo en simulación—, cada una medida con datos reservados a IoU@0.25, y los fallos se quedan en el registro en vez de esconderse.",
   },
+  caption: {
+    en: "Green: the box the system holds. Red: the reference. Video from the UAV123 dataset.",
+    es: "En verde, la caja que mantiene el sistema; en rojo, la referencia. Vídeo del dataset UAV123.",
+  },
   more: { en: "Read the repository →", es: "Lee el repositorio →" },
 } satisfies Record<string, Text>;
 
 export const thesisHref = "https://github.com/jfdg01/jetson";
+
+export const thesisFrame: Image = {
+  src: "/projects/drone.webp",
+  alt: {
+    en: "A road seen from a drone, with a red car inside a green box and a red box",
+    es: "Una carretera vista desde un dron, con un coche rojo dentro de una caja verde y otra roja",
+  },
+  width: 1120,
+  height: 630,
+};
 
 export const figures: { value: Text; label: Text }[] = [
   {
@@ -131,7 +145,7 @@ export const examsPhone: Image[] = [
 
 export const workKicker: Text = { en: "Selected work", es: "Proyectos seleccionados" };
 
-export const work: { name: string; href?: string; desc: Text; meta: string; image?: Image }[] = [
+export const work: { name: string; href?: string; desc: Text; meta: string; image: Image }[] = [
   {
     name: "Atelier",
     desc: {
@@ -150,6 +164,23 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
     },
   },
   {
+    name: "Claude Code setup",
+    desc: {
+      en: "One Rust binary keeps my agent's rules, skills and hooks the same on every machine; each change is Ship, Show or Ask, and its memories live in their own Git repo",
+      es: "Un binario en Rust mantiene iguales las reglas, las skills y los hooks de mi agente en cada máquina; cada cambio es Ship, Show o Ask, y sus memorias viven en su propio repo de Git",
+    },
+    meta: "Rust · Claude Code",
+    image: {
+      src: "/projects/claude-setup.webp",
+      alt: {
+        en: "The three paths of a change: Ship goes straight to main, Show is reviewed after main, and Ask waits for an approval before the merge",
+        es: "Los tres caminos de un cambio: Ship va directo a main, Show se revisa después de main y Ask espera una aprobación antes del merge",
+      },
+      width: 1280,
+      height: 628,
+    },
+  },
+  {
     name: "Rebusca",
     href: "https://github.com/jfdg01/rebusca",
     desc: {
@@ -157,6 +188,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "Cazador de chollos de Wallapop, en marcha 24/7 en mi propio VPS: systemd, Cloudflare Tunnel y despliegues con health checks",
     },
     meta: "Python · Linux",
+    image: {
+      src: "/projects/rebusca.webp",
+      alt: {
+        en: "Rebusca on a phone: a made-up listing for a bicycle, with its price and buttons to keep or discard it",
+        es: "Rebusca en el móvil: un anuncio inventado de una bicicleta, con su precio y los botones para guardarlo o descartarlo",
+      },
+      width: 700,
+      height: 1148,
+    },
   },
   {
     name: "turnon",
@@ -183,6 +223,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "Portfolio de una artista, con cargas instantáneas y varios idiomas",
     },
     meta: "SvelteKit · Tailwind",
+    image: {
+      src: "/projects/cardenas-pacheco.webp",
+      alt: {
+        en: "The home page of the portfolio of Cárdenas Pacheco",
+        es: "La portada del portfolio de Cárdenas Pacheco",
+      },
+      width: 1280,
+      height: 800,
+    },
   },
   {
     name: "Voodoo",
@@ -191,6 +240,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "El punto de venta de una tienda real, hecho como un módulo de Odoo; en desarrollo",
     },
     meta: "Odoo · Python",
+    image: {
+      src: "/projects/voodoo.webp",
+      alt: {
+        en: "The till with a sale of made-up products on the left and the product buttons on the right",
+        es: "La caja con una venta de productos inventados a la izquierda y los botones de los productos a la derecha",
+      },
+      width: 1280,
+      height: 666,
+    },
   },
   {
     name: "Fitbit Air Alerts",
@@ -200,6 +258,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "Avisa cuando el pulso sale de la zona elegida, sin permiso de Internet; es un fork de Heart Alert",
     },
     meta: "Android",
+    image: {
+      src: "/projects/fitbit-air-alerts.webp",
+      alt: {
+        en: "The app on a phone, with the heart rate and the target zone",
+        es: "La app en el móvil, con el pulso y la zona elegida",
+      },
+      width: 700,
+      height: 1502,
+    },
   },
   {
     name: "Savage Wind",
@@ -209,6 +276,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "Rendimiento de un port nativo a PC de Breath of the Wild: el viaje rápido baja de 4,5 a 2,6 s; es un fork",
     },
     meta: "C++",
+    image: {
+      src: "/projects/savage-wind.webp",
+      alt: {
+        en: "Bar chart of the fast travel time at 60 fps: 4.5 s without load_fast and 2.6 s with it",
+        es: "Gráfico de barras del tiempo del viaje rápido a 60 fps: 4,5 s sin load_fast y 2,6 s con él",
+      },
+      width: 1280,
+      height: 494,
+    },
   },
   {
     name: "Academy Management",
@@ -218,6 +294,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "Plataforma full-stack: matrículas, notas y pagos con Stripe",
     },
     meta: "Spring Boot · SvelteKit",
+    image: {
+      src: "/projects/academy.webp",
+      alt: {
+        en: "The class list of the academy, with made-up classes, levels and prices",
+        es: "La lista de clases de la academia, con clases, niveles y precios inventados",
+      },
+      width: 1280,
+      height: 1018,
+    },
   },
   {
     name: "Bombilla",
@@ -237,6 +322,23 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
     },
   },
   {
+    name: "Price Watch",
+    desc: {
+      en: "Checks the prices of a supplement shop twice a day and emails me the real deals, against the median and what I paid last time",
+      es: "Mira dos veces al día los precios de una tienda de suplementos y me manda por correo las ofertas de verdad, frente a la mediana y a lo que pagué la última vez",
+    },
+    meta: "Python · Playwright",
+    image: {
+      src: "/projects/price-watch.webp",
+      alt: {
+        en: "An email from Price Watch with made-up offers, each compared with its median price",
+        es: "Un correo de Price Watch con ofertas inventadas, cada una comparada con su precio mediano",
+      },
+      width: 1280,
+      height: 1208,
+    },
+  },
+  {
     name: "md-to-pdf",
     href: "https://github.com/jfdg01/md-to-pdf",
     desc: {
@@ -244,6 +346,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "Convierte Markdown en un PDF con portada, índice y cabeceras",
     },
     meta: "Python",
+    image: {
+      src: "/projects/md-to-pdf.webp",
+      alt: {
+        en: "Two pages of a PDF made with md-to-pdf: the cover and a page with a table",
+        es: "Dos páginas de un PDF hecho con md-to-pdf: la portada y una página con una tabla",
+      },
+      width: 1280,
+      height: 810,
+    },
   },
   {
     name: "Lumina",
@@ -253,6 +364,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "Convierte una tableta en una mesa de luz digital para artistas",
     },
     meta: "React Native",
+    image: {
+      src: "/projects/lumina.webp",
+      alt: {
+        en: "Lumina in edit mode: a flower inside a dashed frame over a grid, with its controls",
+        es: "Lumina en modo edición: una flor en un marco discontinuo sobre una cuadrícula, con sus controles",
+      },
+      width: 1280,
+      height: 760,
+    },
   },
   {
     name: "Gym App",
@@ -261,6 +381,15 @@ export const work: { name: string; href?: string; desc: Text; meta: string; imag
       es: "Guía cada serie y ajusta los pesos sola; un perfil por persona, alojada en mi servidor tras Caddy con HTTPS",
     },
     meta: "FastAPI · SQLite",
+    image: {
+      src: "/projects/gym.webp",
+      alt: {
+        en: "The gym app on a phone, guiding a set",
+        es: "La app del gimnasio en el móvil, guiando una serie",
+      },
+      width: 700,
+      height: 1364,
+    },
   },
 ];
 

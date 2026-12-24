@@ -15,6 +15,7 @@
     paths,
     site,
     thesis,
+    thesisFrame,
     thesisHref,
     work,
     workKicker,
@@ -28,6 +29,7 @@
 
   const row =
     "flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 min-[541px]:flex-nowrap px-1 py-[22px] transition-[padding-left,color] duration-200 ease-[ease]";
+  const wide = "relative left-1/2 mt-[38px] w-[min(1000px,100vw-56px)] max-w-none -translate-x-1/2";
 </script>
 
 <svelte:head>
@@ -135,6 +137,8 @@
     <p class="mt-5 max-w-[34em] text-body">
       {thesis.bodyBefore[lang]}<em>{thesis.bodyQuote[lang]}</em>{thesis.bodyAfter[lang]}
     </p>
+    {@render shot(thesisFrame, wide)}
+    <p class="mt-4 font-mono text-[0.72rem] tracking-[0.04em] text-muted">{thesis.caption[lang]}</p>
     <div class="mt-[38px] flex flex-wrap gap-10">
       {#each figures as figure (figure.value.en)}
         <div>
@@ -165,7 +169,7 @@
     </h2>
     <span class="font-mono text-[0.78rem] tracking-[0.06em] text-accent uppercase">{exams.status[lang]}</span>
     <p class="mt-5 max-w-[34em] text-body">{exams.body[lang]}</p>
-    {@render shot(examsSlide, "relative left-1/2 mt-[38px] w-[min(1000px,100vw-56px)] max-w-none -translate-x-1/2")}
+    {@render shot(examsSlide, wide)}
     <div class="mt-5 grid grid-cols-2 gap-5">
       {#each examsPhone as image (image.src)}
         {@render shot(image, "w-full")}
@@ -200,9 +204,7 @@
           {:else}
             <div class={row}>{@render cells()}</div>
           {/if}
-          {#if item.image}
-            {@render shot(item.image, item.image.width > item.image.height ? "mb-7 w-full" : "mb-7 w-[280px]")}
-          {/if}
+          {@render shot(item.image, item.image.width > item.image.height ? "mb-7 w-full" : "mx-auto mb-7 w-[280px]")}
         </li>
       {/each}
     </ul>
